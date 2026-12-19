@@ -1,0 +1,20 @@
+{%- assign p = include.post -%}
+{%- assign _t = site.data.i18n[page.lang] -%}
+{%- assign _words = p.content | number_of_words -%}
+{%- assign _mins = _words | divided_by: 200 | at_least: 1 -%}
+{%- assign _other = "ca" -%}{%- if page.lang == "ca" -%}{%- assign _other = "en" -%}{%- endif -%}
+{%- assign _tr = nil -%}
+{%- if p.ref -%}{%- assign _tr = site.posts | where: "ref", p.ref | where: "lang", _other | first -%}{%- endif -%}
+{%- capture _topics -%}{% for k in p.tags %}{{ site.data.topics[k][page.lang] | default: k }}{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
+<li class="post-row" data-url="{{ p.url | relative_url }}" data-tags="{{ p.tags | join: ' ' }}" data-search="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: _topics | append: ' ' | append: p.keywords | strip_html | downcase | escape }}">
+  <p class="post-row__date label"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%Y-%m-%d" }}</time></p>
+  <div class="post-row__main">
+    <h3 class="post-row__title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    {%- if p.description %}<p class="post-row__summary">{{ p.description }}</p>{% endif %}
+  </div>
+  <p class="post-row__meta label">
+    {%- if _topics != "" %}<span>{{ _topics }}</span>{% endif %}
+    <span>{{ _mins }} min</span>
+    {%- if _tr %}<a href="{{ _tr.url | relative_url }}" hreflang="{{ _other }}" aria-label="{{ _t.also_in }} {{ _t.lang_names[_other] }}">+{{ _other }}</a>{% endif %}
+  </p>
+</li>

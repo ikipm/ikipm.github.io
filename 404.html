@@ -1,24 +1,29 @@
 ---
 layout: default
+lang: en
+permalink: /404.html
+title: "404"
+sitemap: false
 ---
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+{%- assign en = site.data.i18n.en -%}{%- assign ca = site.data.i18n.ca -%}
+<section class="notfound texture">
+  <div class="wrap notfound__grid">
+    <p class="notfound__code" aria-hidden="true">404</p>
+    <p class="notfound__path label" aria-hidden="true"><span>GET</span> <s data-path>/404</s></p>
+    <div class="notfound__langs">
+      <section lang="en">
+        <h1>{{ en.nf_title }}</h1>
+        <p>{{ en.nf_text }}</p>
+        <p class="notfound__links"><a class="link-big" href="{{ '/' | relative_url }}">{{ en.nf_home }}</a><a class="link-big" href="{{ '/blog/' | relative_url }}">{{ en.nf_blog }}</a></p>
+      </section>
+      <section lang="ca">
+        <h2>{{ ca.nf_title }}</h2>
+        <p>{{ ca.nf_text }}</p>
+        <p class="notfound__links"><a class="link-big" href="{{ '/ca/' | relative_url }}">{{ ca.nf_home }}</a><a class="link-big" href="{{ '/ca/blog/' | relative_url }}">{{ ca.nf_blog }}</a></p>
+      </section>
+    </div>
+  </div>
+</section>
+<script>
+  (function () { var el = document.querySelector("[data-path]"); if (el) el.textContent = decodeURIComponent(location.pathname); })();
+</script>

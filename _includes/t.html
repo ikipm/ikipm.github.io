@@ -1,0 +1,2 @@
+{%- comment -%} Prints a value that may be a plain string or a {en, ca} hash. {%- endcomment -%}
+{%- assign _tv = include.v -%}{%- if _tv[page.lang] -%}{{ _tv[page.lang] }}{%- else -%}{{ _tv }}{%- endif -%}

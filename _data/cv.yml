@@ -1,0 +1,110 @@
+name: Iker Pérez Muñoz
+short_name: Iker Pérez
+role: { en: Computer engineering student, ca: Estudiant d'Enginyeria Informàtica }
+
+links:
+  email: iker.perezm.23@gmail.com
+  github: https://github.com/ikipm
+  github_handle: ikipm
+  linkedin: https://www.linkedin.com/in/iker-perez-munoz/
+  linkedin_handle: iker-perez-munoz
+
+# Hexdump del hero: presentació curta, mostrada en format xxd (bytes UTF-8 reals).
+hexdump_file: { en: about.txt, ca: sobre-mi.txt }
+hexdump:
+  en: "I'm Iker. I study Computer Engineering at FIB (UPC), specialising in cybersecurity. I've taught programming since 2022, and here I write about what I learn."
+  ca: "Soc l'Iker. Estudio Enginyeria Informàtica a la FIB (UPC), amb l'especialitat de ciberseguretat. Ensenyo a programar des del 2022 i aquí escric el que aprenc."
+
+# Foto (secció "Ara mateix"). Deixa-la buida fins que en tinguis una: a producció no es mostra res,
+# i en local (jekyll serve) surt un requadre de recordatori.
+photo: "https://avatars.githubusercontent.com/u/29898502"
+photo_alt: { en: "Iker Pérez Muñoz", ca: "Iker Pérez Muñoz" }
+# Peu de foto
+photo_note: { en: "", ca: "" }
+
+intro:
+  en: "I'm studying Computer Engineering at UPC, specialising in cybersecurity. Since 2022 I've been teaching kids and teenagers how to code, and now I also help first-year engineering students with their first programming course. This is where I write down what I learn when research."
+  ca: "Estudio Enginyeria Informàtica a la UPC, amb l'especialitat de ciberseguretat. Des del 2022 ensenyo a programar a infants i joves, i ara també ajudo estudiants de primer d'enginyeria amb la seva primera assignatura de programació. Aquí explico el que vaig aprenent."
+
+# Secció "Ara mateix".
+now_updated: 2026-12-19
+now:
+  - en: "Tutoring Programming 1 (PRO1) at Aula Lliure program in Universitat Politècnica de Catalunya."
+    ca: "Faig de tutor de Programació 1 (PRO1) al programa Aula Lliure a la Universitat Politècnica de Catalunya."
+  - en: "Taking the cybersecurity specialisation of the Computer Engineering degree at UPC."
+    ca: "Curso l'especialitat de ciberseguretat del grau d'Enginyeria Informàtica a la UPC."
+  - en: "Writing up what I learn and research on this blog."
+    ca: "Escric el que aprenc i les meves investigacions."
+
+experience:
+  - role: { en: "Teaching assistant", ca: "Assistent de docència" }
+    org: "Universitat Politècnica de Catalunya (FIB)"
+    url: https://www.fib.upc.edu/
+    start: 2026
+    end: present
+    points:
+      - en: "Academic support for the Programming 1 (PRO1) course within Aula Lliure, the peer-tutoring initiative at FIB."
+        ca: "Suport acadèmic a l'assignatura Programació 1 (PRO1) dins d'Aula Lliure, la iniciativa de tutoria entre iguals de la FIB."
+  - role: { en: "Computer science teacher", ca: "Professor de programació" }
+    org: "Codelearn Igualada"
+    url: https://codelearn.com/
+    start: 2022
+    end: 2026
+    points:
+      - en: "Taught programming to groups of students aged 6 to 18, from variables and conditionals to advanced algorithms."
+        ca: "Vaig ensenyar programació a grups d'alumnes de 6 a 18 anys, des de variables i condicionals fins a algorismes avançats."
+      - en: "Guided each student through a self-paced, project-based methodology without lectures, using Python, C++, Java, MySQL and PHP."
+        ca: "Vaig guiar cada alumne amb una metodologia per projectes, al seu ritme i sense classes magistrals, amb Python, C++, Java, MySQL i PHP."
+      - en: "Four years of turning complex computer science topics into clear, practical lessons."
+        ca: "Quatre anys convertint temes complexos d'informàtica en lliçons clares i pràctiques."
+
+projects:
+  - title: "SafeClick"
+    year: 2024
+    url: https://github.com/ikipm/SafeClick
+    post_ref: safeclick
+    award:
+      en: "2nd place, Igualada Research Award (Science and Technology), awarded by the University of Lleida"
+      ca: "2n premi, Premis de Recerca d'Igualada (Ciència i Tecnologia), atorgat per la Universitat de Lleida"
+    text:
+      en: "An open-source platform for learning cybersecurity basics, with courses in Catalan, Spanish and English. Built with PHP (Laravel) and MySQL as my high school research project."
+      ca: "Una plataforma de codi obert per aprendre els fonaments de la ciberseguretat, amb cursos en català, castellà i anglès. Feta amb PHP (Laravel) i MySQL com a treball de recerca de batxillerat."
+    tags: [Laravel, MySQL, "Open source"]
+  - title:
+      en: "Workshop: data analysis and machine learning with Python"
+      ca: "Taller: anàlisi de dades i machine learning amb Python"
+    year: 2026
+    award:
+      en: "Speaker for the GRBio research group (UPC and UB)"
+      ca: "Ponent per al grup de recerca GRBio (UPC i UB)"
+    text:
+      en: "A hands-on session covering pandas, seaborn and K-Means clustering with scikit-learn."
+      ca: "Una sessió pràctica sobre pandas, seaborn i clustering amb K-Means amb scikit-learn."
+    tags: [pandas, seaborn, scikit-learn]
+
+education:
+  - title: "Universitat Politècnica de Catalunya"
+    start: 2024
+    end: 2028
+    text: { en: "Degree in Computer Engineering, cybersecurity specialisation", ca: "Grau en Enginyeria Informàtica, especialitat de ciberseguretat" }
+  - title: "Institut Pere Vives i Vich"
+    start: 2022
+    end: 2024
+    text: { en: "Batxillerat (Catalan high school diploma)", ca: "Batxillerat" }
+  - title: { en: "American High School Diploma", ca: "Diploma de batxillerat nord-americà" }
+    start: 2020
+    end: 2023
+    text: { en: "Academica Dual Diploma (Florida, USA): U.S. curriculum taught in English", ca: "Academica Dual Diploma (Florida, EUA): currículum dels EUA impartit en anglès" }
+
+skills:
+  - group: { en: "Programming languages", ca: "Llenguatges de programació" }
+    items: [Python, C, C++, Java, JavaScript, PHP]
+  - group: { en: "Systems and networks", ca: "Sistemes i xarxes" }
+    items: [Linux, Bash, Cisco IOS, Git]
+  - group: { en: "Web and data", ca: "Web i dades" }
+    items: [Laravel, MySQL, MongoDB, pandas, scikit-learn]
+  - group: { en: "Languages", ca: "Idiomes" }
+    items:
+      - { en: "Catalan (native)", ca: "Català (nadiu)" }
+      - { en: "Spanish (native)", ca: "Castellà (nadiu)" }
+      - { en: "English (B2, Cambridge First)", ca: "Anglès (B2, Cambridge First)" }

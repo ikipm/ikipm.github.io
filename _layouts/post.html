@@ -1,0 +1,97 @@
+---
+layout: default
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- include alt-url.html -%}
+{%- assign words = content | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | at_least: 1 -%}
+{%- assign same_lang = site.posts | where: "lang", page.lang -%}
+{%- assign idx = nil -%}
+{%- for p in same_lang -%}{%- if p.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign newer = nil -%}
+{%- if idx and idx > 0 -%}{%- assign newer_i = idx | minus: 1 -%}{%- assign newer = same_lang[newer_i] -%}{%- endif -%}
+{%- assign older_i = idx | plus: 1 -%}
+{%- assign older = same_lang[older_i] -%}
+{%- comment -%} Related: same language, at least one shared topic, newest first. {%- endcomment -%}
+{%- assign related = "" | split: "" -%}
+{%- for p in same_lang -%}
+  {%- if p.url != page.url -%}
+    {%- assign shared = 0 -%}
+    {%- for tg in p.tags -%}{%- if page.tags contains tg -%}{%- assign shared = shared | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if shared > 0 and related.size < 3 -%}{%- assign related = related | push: p -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<article class="post{% if page.toc == false %} post--no-toc{% endif %}" data-math="{{ page.math | default: false }}" data-mermaid="{{ page.mermaid | default: false }}">
+  <header class="post__head">
+    <p class="post__back label"><a href="{{ blog_url | relative_url }}">{{ t.back_to_blog | downcase }}</a> / {% for k in page.tags %}<a href="{{ blog_url | relative_url }}?topic={{ k }}">{{ site.data.topics[k][page.lang] | default: k }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    <h1 class="post__title">{{ page.title }}</h1>
+    {%- if page.description %}<p class="post__standfirst">{{ page.description }}</p>{% endif %}
+    <div class="post__meta label">
+      <span>{% include date.html date=page.date %}</span>
+      {%- if page.last_modified_at %}<span>{{ t.updated }} {% include date.html date=page.last_modified_at %}</span>{% endif %}
+      <span>{{ mins }} {{ t.min_read }}</span>
+      {%- if alt_exists %}<a href="{{ alt_url | relative_url }}" hreflang="{{ other_lang }}" data-set-lang="{{ other_lang }}">{{ t.also_in }} {{ t.lang_names[other_lang] }}</a>{% endif %}
+      <button class="text-button post__share" type="button" data-copy-url data-copied="{{ t.link_copied }}">{{ t.copy_link }}</button>
+    </div>
+  </header>
+
+  <div class="post__grid">
+    {%- unless page.toc == false %}
+    <nav class="toc" aria-labelledby="toc-title" data-toc hidden>
+      <details open>
+        <summary id="toc-title">{{ t.toc }}</summary>
+        <ol data-toc-list></ol>
+      </details>
+    </nav>
+    {%- endunless %}
+
+    <div class="post__body">
+      {%- if page.summary %}
+      <section class="tldr" aria-labelledby="tldr-title">
+        <h2 class="tldr__title" id="tldr-title">{{ t.tldr }}</h2>
+        <ul>{% for s in page.summary %}<li>{{ s | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>
+      </section>
+      {%- endif %}
+
+      <div class="prose" data-prose>
+        {{ content }}
+      </div>
+
+      <footer class="post__foot">
+        <p class="post__edit"><a href="https://github.com/{{ site.repository }}/blob/master/{{ page.path }}">{{ t.edit_on_github }}</a></p>
+
+        {%- if related.size > 0 %}
+        <section class="related" aria-labelledby="h-related">
+          <h2 id="h-related">{{ t.related }}</h2>
+          <ul>
+            {%- for p in related %}
+            <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% if p.description %}<span>{{ p.description }}</span>{% endif %}</li>
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+
+        {%- if older or newer %}
+        <nav class="pager" aria-label="{{ t.back_to_blog }}">
+          {%- if older %}<a class="pager__link" href="{{ older.url | relative_url }}" rel="prev"><span>{{ t.prev_post }}</span>{{ older.title }}</a>{% endif %}
+          {%- if newer %}<a class="pager__link pager__link--next" href="{{ newer.url | relative_url }}" rel="next"><span>{{ t.next_post }}</span>{{ newer.title }}</a>{% endif %}
+        </nav>
+        {%- endif %}
+
+        {%- if site.giscus.repo_id != "" and page.comments != false %}
+        <section class="comments" aria-labelledby="h-comments">
+          <h2 id="h-comments">{{ t.comments }}</h2>
+          <script src="https://giscus.app/client.js"
+            data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repo_id }}"
+            data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category_id }}"
+            data-mapping="specific" data-term="{{ page.ref | default: page.url }}" data-strict="1"
+            data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top"
+            data-theme="preferred_color_scheme" data-lang="{% if page.lang == 'ca' %}ca{% else %}en{% endif %}" data-loading="lazy"
+            crossorigin="anonymous" async></script>
+        </section>
+        {%- endif %}
+      </footer>
+    </div>
+  </div>
+</article>

@@ -1,13 +1,177 @@
 ---
-layout: archive
+layout: default
 ---
-
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign cv = site.data.cv -%}
+{%- include alt-url.html -%}
+{%- assign posts = site.posts | where: "lang", page.lang -%}
+{%- assign show_photo_slot = false -%}
+{%- if cv.photo != "" or jekyll.environment == "development" -%}{%- assign show_photo_slot = true -%}{%- endif -%}
+{%- capture hex_text %}{% include t.html v=cv.hexdump %}{% endcapture -%}
 {{ content }}
 
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
+<section class="hero texture" aria-labelledby="hero-name">
+  <div class="wrap hero__grid">
+    <h1 class="hero__name" id="hero-name">{{ cv.name }}</h1>
 
-{% for post in paginator.posts %}
-  {% include archive-single.html %}
-{% endfor %}
+    <figure class="hexdump" aria-labelledby="hex-file">
+      <figcaption class="hexdump__bar">
+        <span id="hex-file">{% include t.html v=cv.hexdump_file %}</span>
+        <span data-hex-size></span>
+      </figcaption>
+      <p class="hexdump__text" id="hex-text">{{ hex_text }}</p>
+      <div class="hexdump__body" data-hexdump="{{ hex_text | escape }}" data-bytes-label="{{ t.hex_bytes }}" tabindex="0" aria-label="{{ t.hex_label }}" aria-describedby="hex-text" hidden></div>
+      <p class="hexdump__status" data-hex-status data-touch-hint="{{ t.hex_hint_touch }}" aria-hidden="true" hidden>{{ t.hex_hint }}</p>
+    </figure>
 
-{% include paginator.html %}
+    <div class="hero__aside">
+      <p class="hero__role">{% include t.html v=cv.role %}<br>{{ cv.education[0].title }}</p>
+      <ul class="hero__links">
+        <li><a class="link-big" href="{{ blog_url | relative_url }}">{{ t.read_blog }}</a></li>
+        <li><a class="link-big" href="#contact">{{ t.write_me }}</a></li>
+        {%- if site.cv_pdf != "" %}<li><a class="link-big" href="{{ site.cv_pdf | relative_url }}" download>{{ t.download_cv }}</a></li>{% endif %}
+      </ul>
+      <p class="hero__kbd"><button type="button" class="kbd-button" data-palette-open><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd><span>{{ t.cmd_title }}</span></button></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="now" aria-labelledby="h-now">
+  <div class="wrap sec__grid">
+    <header class="sec__head">
+      <p class="label" aria-hidden="true">01 / {{ t.lbl_now }}</p>
+      <h2 class="sec__title" id="h-now">{{ t.sec_now }}</h2>
+      <p class="label label--quiet">{{ t.updated_on | downcase }} {% include date.html date=cv.now_updated %}</p>
+    </header>
+    <ul class="now">
+      {%- for item in cv.now %}<li>{% include t.html v=item %}</li>{% endfor %}
+    </ul>
+    {%- if show_photo_slot %}
+    <figure class="photo">
+      {%- if cv.photo != "" %}
+      <img src="{{ cv.photo | relative_url }}" alt="{% include t.html v=cv.photo_alt %}" width="480" height="600" loading="lazy" decoding="async">
+      {%- else %}
+      <div class="photo__todo" role="img" aria-label="{{ t.photo_todo }}"><span>{{ t.photo_todo }}</span></div>
+      {%- endif %}
+      {%- capture _note %}{% include t.html v=cv.photo_note %}{% endcapture %}
+      {%- if _note != "" %}<figcaption class="annotation">{{ _note }}</figcaption>{% endif %}
+    </figure>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="sec" id="experience" aria-labelledby="h-exp">
+  <div class="wrap sec__grid">
+    <header class="sec__head">
+      <p class="label" aria-hidden="true">02 / {{ t.lbl_experience }}</p>
+      <h2 class="sec__title" id="h-exp">{{ t.sec_experience }}</h2>
+    </header>
+    <ol class="timeline">
+      {%- for job in cv.experience %}
+      <li class="timeline__item{% if job.end == 'present' %} is-current{% endif %}">
+        <p class="timeline__when label">{{ job.start }}–{% if job.end == "present" %}<span class="now-dot">{{ t.present }}</span>{% else %}{{ job.end }}{% endif %}</p>
+        <div class="timeline__body">
+          <h3>{% include t.html v=job.role %}</h3>
+          <p class="timeline__org">{% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</p>
+          <ul>
+            {%- for pt in job.points %}<li>{% include t.html v=pt %}</li>{% endfor %}
+          </ul>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec band band--ink texture" id="projects" aria-labelledby="h-proj">
+  <div class="wrap sec__grid">
+    <header class="sec__head">
+      <p class="label" aria-hidden="true">03 / {{ t.lbl_projects }}</p>
+      <h2 class="sec__title" id="h-proj">{{ t.sec_projects }}</h2>
+    </header>
+    <div class="projects">
+      {%- for pr in cv.projects %}
+      {%- assign pr_post = nil -%}
+      {%- if pr.post_ref %}{% assign pr_post = posts | where: "ref", pr.post_ref | first %}{% endif %}
+      <article class="project{% if forloop.first %} project--lead{% endif %}">
+        <p class="label">{{ pr.year }}</p>
+        <h3 class="project__title">{% if pr.url %}<a href="{{ pr.url }}">{% include t.html v=pr.title %}</a>{% else %}{% include t.html v=pr.title %}{% endif %}</h3>
+        <p class="project__award"><mark>{% include t.html v=pr.award %}</mark></p>
+        <p class="project__text">{% include t.html v=pr.text %}</p>
+        <p class="project__meta">
+          <span class="label">{{ pr.tags | join: ", " | downcase }}</span>
+          {%- if pr_post %}<a href="{{ pr_post.url | relative_url }}">{{ t.read_post }}</a>{% endif %}
+        </p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="wrap split">
+  <section class="sec split__a" id="education" aria-labelledby="h-edu">
+    <header class="sec__head sec__head--stack">
+      <p class="label" aria-hidden="true">04 / {{ t.lbl_education }}</p>
+      <h2 class="sec__title" id="h-edu">{{ t.sec_education }}</h2>
+    </header>
+    <ol class="entries">
+      {%- for ed in cv.education %}
+      <li class="entry">
+        <p class="label">{{ ed.start }}–{{ ed.end }}</p>
+        <h3>{% include t.html v=ed.title %}</h3>
+        <p>{% include t.html v=ed.text %}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="sec split__b" id="skills" aria-labelledby="h-skills">
+    <header class="sec__head sec__head--stack">
+      <p class="label" aria-hidden="true">05 / {{ t.lbl_skills }}</p>
+      <h2 class="sec__title" id="h-skills">{{ t.sec_skills }}</h2>
+    </header>
+    <dl class="skills">
+      {%- for g in cv.skills %}
+      <div class="skills__row">
+        <dt class="label">{% include t.html v=g.group %}</dt>
+        <dd><ul class="skills__list">{% for it in g.items %}<li>{% include t.html v=it %}</li>{% endfor %}</ul></dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </section>
+</div>
+
+{%- if posts.size > 0 %}
+<section class="sec" id="latest" aria-labelledby="h-latest">
+  <div class="wrap sec__grid">
+    <header class="sec__head">
+      <p class="label" aria-hidden="true">06 / {{ t.lbl_latest }}</p>
+      <h2 class="sec__title" id="h-latest">{{ t.sec_latest }}</h2>
+      <p class="sec__more"><a href="{{ blog_url | relative_url }}">{{ t.all_posts }}</a></p>
+    </header>
+    <ol class="post-index">
+      {%- for p in posts limit: 3 %}{% include post-item.html post=p %}{% endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}
+
+<section class="sec band band--accent texture" id="contact" aria-labelledby="h-contact">
+  <div class="wrap sec__grid">
+    <header class="sec__head">
+      <p class="label" aria-hidden="true">07 / {{ t.lbl_contact }}</p>
+      <h2 class="sec__title" id="h-contact">{{ t.sec_contact }}</h2>
+    </header>
+    <div class="contact">
+      <p class="contact__lead">{{ t.contact_lead }}</p>
+      <p class="contact__email">
+        <a href="mailto:{{ cv.links.email }}">{{ cv.links.email }}</a>
+        <button class="chip-button" type="button" data-copy="{{ cv.links.email }}" data-copied="{{ t.copied }}">{{ t.copy_email }}</button>
+      </p>
+      <ul class="contact__links">
+        <li><a href="{{ cv.links.github }}" rel="me">{% include icon.html name="github" %}github.com/{{ cv.links.github_handle }}</a></li>
+        <li><a href="{{ cv.links.linkedin }}" rel="me">{% include icon.html name="linkedin" %}linkedin.com/in/{{ cv.links.linkedin_handle }}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

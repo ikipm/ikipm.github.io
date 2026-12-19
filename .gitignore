@@ -1,5 +1,9 @@
-_site
-.sass-cache
+_site/
+.sass-cache/
+.jekyll-cache/
 .jekyll-metadata
-_drafts
+vendor/
+.bundle/
+Gemfile.lock
 .DS_Store
+.claude/

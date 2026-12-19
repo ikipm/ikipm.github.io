@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign posts = site.posts | where: "lang", page.lang -%}
+{%- assign all_tags = "" | split: "" -%}
+{%- for p in posts -%}{%- assign all_tags = all_tags | concat: p.tags -%}{%- endfor -%}
+{%- assign all_tags = all_tags | uniq | sort -%}
+{%- assign by_year = posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+
+<div class="blog">
+  <header class="blog__head texture">
+    <div class="wrap blog__head-grid">
+      <p class="label" aria-hidden="true">{{ t.lbl_latest }} / {% if posts.size == 1 %}{{ t.results_one }}{% else %}{% assign _open = "{" | append: "n}" %}{{ t.results_many | replace: _open, posts.size }}{% endif %}</p>
+      <h1 class="blog__title">{{ t.blog_title }}</h1>
+      <p class="blog__lead">{{ t.blog_lead }}</p>
+    </div>
+  </header>
+  <div class="wrap">
+
+  {%- if posts.size > 0 %}
+  <div class="blog__tools" data-blog-tools hidden>
+    <div>
+      <label class="search" for="post-search">
+        <span class="visually-hidden">{{ t.search_label }}</span>
+        {% include icon.html name="search" %}
+        <input id="post-search" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="topics" role="group" aria-label="{{ t.topics_label }}">
+        <button type="button" class="topic" data-tag="" aria-pressed="true">{{ t.all_topics }}</button>
+        {%- for k in all_tags %}
+        {%- assign _n = posts | where_exp: "p", "p.tags contains k" | size -%}
+        <button type="button" class="topic" data-tag="{{ k }}" aria-pressed="false">{{ site.data.topics[k][page.lang] | default: k }} <span class="topic__n">{{ _n }}</span></button>
+        {%- endfor %}
+      </div>
+      <p class="blog__count" aria-live="polite" data-count></p>
+    </div>
+  </div>
+
+  <div data-post-list>
+    {%- for y in by_year %}
+    <section class="year" aria-labelledby="y-{{ y.name }}">
+      <h2 class="year__label" id="y-{{ y.name }}">{{ y.name }}</h2>
+      <ol class="post-index">
+        {%- for p in y.items %}{% include post-item.html post=p no_year=true %}{% endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+  </div>
+
+  <div data-empty hidden>
+    <div class="empty">
+      <p>{{ t.no_results }}</p>
+      <button type="button" class="text-button" data-clear>{{ t.clear_filters }}</button>
+    </div>
+  </div>
+  {%- else %}
+  <p class="empty">{{ t.no_posts }}</p>
+  {%- endif %}
+  </div>
+</div>

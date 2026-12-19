@@ -1,0 +1,2 @@
+{%- assign _d = include.date -%}{%- assign _m = _d | date: "%-m" | minus: 1 -%}{%- assign _months = site.data.i18n[page.lang].months -%}
+<time datetime="{{ _d | date: '%Y-%m-%d' }}">{{ _d | date: "%-d" }} {{ _months[_m] }}{% if page.lang == "ca" %} de{% endif %} {{ _d | date: "%Y" }}</time>

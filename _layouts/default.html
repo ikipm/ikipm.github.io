@@ -1,42 +1,69 @@
----
----
+<!DOCTYPE html>
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- include alt-url.html -%}
+<html lang="{{ page.lang }}" data-base="{{ '/' | relative_url }}">
+<head>
+{% include head.html %}
+</head>
+<body class="layout-{{ page.layout | default: 'page' }}">
+<a class="skip-link" href="#main">{{ t.skip }}</a>
 
-<!doctype html>
-<!--
-  Minimal Mistakes Jekyll Theme 4.15.1 by Michael Rose
-  Copyright 2013-2019 Michael Rose - mademistakes.com | @mmistakes
-  Free for personal and commercial use under the MIT license
-  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
--->
-<html lang="{{ site.locale | slice: 0,2 | default: "en" }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
-
-    {% include_cached browser-upgrade.html %}
-    {% include_cached masthead.html %}    
-
-    <div class="initial-content">
-      {{ content }}
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href="{{ home_url | relative_url }}">{{ site.data.cv.short_name }}</a>
+    <nav class="site-nav" aria-label="{{ t.nav_label }}">
+      <a href="{{ home_url | relative_url }}" {% if page.layout == "home" %}aria-current="page"{% endif %}>{{ t.nav_home }}</a>
+      <a href="{{ blog_url | relative_url }}" {% if page.layout == "blog" or page.layout == "post" %}aria-current="page"{% endif %}>{{ t.nav_blog }}</a>
+      <a class="site-nav__contact" href="{{ home_url | relative_url }}#contact">{{ t.nav_contact }}</a>
+    </nav>
+    <div class="site-tools">
+      <button class="kbd-button kbd-button--header" type="button" data-palette-open aria-label="{{ t.cmd_open }}" title="{{ t.cmd_open }}"><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <nav class="lang-switch" aria-label="{{ t.lang_label }}">
+        {%- for l in site.languages -%}
+          {%- if l == page.lang -%}
+            <span class="lang-switch__item" aria-current="true" lang="{{ l }}" title="{{ site.data.i18n[l].lang_name }}">{{ l }}</span>
+          {%- else -%}
+            <a class="lang-switch__item" href="{{ alt_url | relative_url }}" hreflang="{{ l }}" lang="{{ l }}" data-set-lang="{{ l }}" aria-label="{{ site.data.i18n[l].lang_name }}" title="{{ site.data.i18n[l].lang_name }}">{{ l }}</a>
+          {%- endif -%}
+          {%- unless forloop.last %}<span class="lang-switch__sep" aria-hidden="true">/</span>{% endunless -%}
+        {%- endfor -%}
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle data-label-dark="{{ t.theme_dark }}" data-label-light="{{ t.theme_light }}" aria-label="{{ t.theme_dark }}" title="{{ t.theme_dark }}">
+        {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+      </button>
     </div>
+  </div>
+</header>
 
-    {% if site.search == true %}
-      <div class="search-content">
-        {% include_cached search/search_form.html %}
-      </div>
-    {% endif %}
+<main id="main" tabindex="-1">
+{{ content }}
+</main>
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include_cached footer.html %}
-      </footer>
-    </div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__name">© {{ site.time | date: "%Y" }} {{ site.data.cv.name }}</p>
+    <ul class="site-footer__links">
+      <li><a href="{{ site.data.cv.links.github }}" rel="me">GitHub</a></li>
+      <li><a href="{{ site.data.cv.links.linkedin }}" rel="me">LinkedIn</a></li>
+      <li><a href="{% if page.lang == 'ca' %}{{ '/ca/feed.xml' | relative_url }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}">{{ t.feed }}</a></li>
+    </ul>
+    <p class="site-footer__built">{{ t.footer_built }}</p>
+  </div>
+</footer>
 
-    {% include scripts.html %}
-
-  </body>
+{% include palette.html %}
+<!-- aWtpcG17cjM0ZF90aDNfYnl0M3N9 -->
+<script>window.I18N = {{ t | jsonify }};</script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/palette.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- if page.layout == "home" %}
+<script src="{{ '/assets/js/hexdump.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
+{%- if page.layout == "post" %}
+<script src="{{ '/assets/js/post.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
+{%- if page.layout == "blog" %}
+<script src="{{ '/assets/js/blog.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
+</body>
 </html>

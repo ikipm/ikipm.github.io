@@ -1,0 +1,35 @@
+{%- comment -%} Command palette (Ctrl/⌘ K). Commands are built here so they are translated; posts come from /search.json. {%- endcomment -%}
+{%- assign _cv = site.data.cv -%}
+<dialog class="palette" data-palette aria-labelledby="palette-title">
+  <h2 class="visually-hidden" id="palette-title">{{ t.cmd_title }}</h2>
+  <div class="palette__field">
+    {% include icon.html name="search" %}
+    <input type="text" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="{{ t.cmd_placeholder }}" placeholder="{{ t.cmd_placeholder }}" autocomplete="off" spellcheck="false">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="palette__list" id="palette-list" role="listbox" aria-label="{{ t.cmd_title }}" data-palette-list></ul>
+  <p class="palette__empty" data-palette-empty hidden>{{ t.cmd_empty }}</p>
+  <p class="palette__foot" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> {{ t.cmd_hint_move }}</span>
+    <span><kbd>↵</kbd> {{ t.cmd_hint_open }}</span>
+    <span><kbd>Esc</kbd> {{ t.cmd_hint_close }}</span>
+  </p>
+</dialog>
+<script type="application/json" id="palette-data">{
+  "lang": {{ page.lang | jsonify }},
+  "groups": { "go": {{ t.cmd_group_go | jsonify }}, "posts": {{ t.cmd_group_posts | jsonify }}, "actions": {{ t.cmd_group_actions | jsonify }} },
+  "commands": [
+    { "group": "go", "label": {{ t.cmd_home | jsonify }}, "href": {{ home_url | relative_url | jsonify }}, "hint": "/" },
+    { "group": "go", "label": {{ t.cmd_experience | jsonify }}, "href": {{ home_url | append: '#experience' | relative_url | jsonify }}, "hint": "#02" },
+    { "group": "go", "label": {{ t.cmd_projects | jsonify }}, "href": {{ home_url | append: '#projects' | relative_url | jsonify }}, "hint": "#03" },
+    { "group": "go", "label": {{ t.cmd_blog | jsonify }}, "href": {{ blog_url | relative_url | jsonify }}, "hint": "/blog" },
+    { "group": "go", "label": {{ t.cmd_contact | jsonify }}, "href": {{ home_url | append: '#contact' | relative_url | jsonify }}, "hint": "#07" },
+    { "group": "actions", "label": {{ t.cmd_copy_email | jsonify }}, "action": "copy", "value": {{ _cv.links.email | jsonify }}, "done": {{ t.cmd_copied | jsonify }} },
+    { "group": "actions", "label": {{ t.cmd_theme | jsonify }}, "action": "theme" },
+    { "group": "actions", "label": {{ t.cmd_lang | jsonify }}, "href": {{ alt_url | relative_url | jsonify }}, "setLang": {{ other_lang | jsonify }}, "hint": {{ other_lang | jsonify }} },
+    { "group": "actions", "label": {{ t.cmd_github | jsonify }}, "href": {{ _cv.links.github | jsonify }}, "external": true },
+    { "group": "actions", "label": {{ t.cmd_linkedin | jsonify }}, "href": {{ _cv.links.linkedin | jsonify }}, "external": true },
+    { "group": "actions", "label": {{ t.cmd_rss | jsonify }}, "href": {% if page.lang == 'ca' %}{{ '/ca/feed.xml' | relative_url | jsonify }}{% else %}{{ '/feed.xml' | relative_url | jsonify }}{% endif %} }
+  ],
+  "secret": {{ t.cmd_secret | jsonify }}
+}</script>

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Sets `other_lang`, `alt_url` (the same page in the other language) and `alt_exists`.
+  Pages and posts are linked across languages through a shared `ref` in their front matter.
+{%- endcomment -%}
+{%- assign other_lang = "ca" -%}
+{%- if page.lang == "ca" -%}{%- assign other_lang = "en" -%}{%- endif -%}
+{%- assign alt_url = nil -%}
+{%- assign alt_exists = false -%}
+{%- if page.ref -%}
+  {%- assign _alt = site.posts | where: "ref", page.ref | where: "lang", other_lang | first -%}
+  {%- unless _alt -%}{%- assign _alt = site.pages | where: "ref", page.ref | where: "lang", other_lang | first -%}{%- endunless -%}
+  {%- if _alt -%}{%- assign alt_url = _alt.url -%}{%- assign alt_exists = true -%}{%- endif -%}
+{%- endif -%}
+{%- unless alt_url -%}
+  {%- if page.layout == "post" -%}
+    {%- if other_lang == "ca" -%}{%- assign alt_url = "/ca/blog/" -%}{%- else -%}{%- assign alt_url = "/blog/" -%}{%- endif -%}
+  {%- else -%}
+    {%- if other_lang == "ca" -%}{%- assign alt_url = "/ca/" -%}{%- else -%}{%- assign alt_url = "/" -%}{%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
+{%- if page.lang == "ca" -%}{%- assign home_url = "/ca/" -%}{%- assign blog_url = "/ca/blog/" -%}{%- else -%}{%- assign home_url = "/" -%}{%- assign blog_url = "/blog/" -%}{%- endif -%}

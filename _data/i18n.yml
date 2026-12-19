@@ -1,0 +1,221 @@
+# Textos de la interfície. Cada clau ha d'existir en tots dos idiomes.
+en:
+  lang_name: English
+  lang_names: { en: English, ca: Catalan }
+  locale: en_US
+  site_description: "Computer engineering student at UPC, specialising in cybersecurity. I currentlyy teach computer programming at FIB UPC."
+  skip: Skip to content
+  nav_label: Main
+  nav_home: About
+  nav_blog: Blog
+  nav_contact: Contact
+  theme_dark: Use dark theme
+  theme_light: Use light theme
+  lang_label: Language
+  # Home
+  updated_on: "Updated"
+  read_blog: Read the blog
+  write_me: Write to me
+  download_cv: Download my CV (PDF)
+  photo_todo: "My picture"
+  security_txt: security.txt
+  # Section labels (mono)
+  lbl_now: now
+  lbl_experience: experience
+  lbl_projects: projects
+  lbl_education: education
+  lbl_skills: skills
+  lbl_latest: writing
+  lbl_contact: contact
+  # Hexdump
+  hex_label: "Hexdump of my introduction. Use the arrow keys to move between bytes."
+  hex_bytes: bytes
+  hex_hint: "Hover a byte to find its character."
+  hex_hint_touch: "Tap a byte to find its character."
+  # Command palette
+  cmd_open: Open the command palette
+  cmd_title: Command palette
+  cmd_placeholder: "Type a command or search posts"
+  cmd_empty: "Nothing matches. Try another word."
+  cmd_group_go: Go to
+  cmd_group_posts: Posts
+  cmd_group_actions: Actions
+  cmd_home: About
+  cmd_blog: Blog
+  cmd_contact: Contact
+  cmd_experience: Experience
+  cmd_projects: Projects and awards
+  cmd_copy_email: Copy my email address
+  cmd_lang: "Read in Catalan"
+  cmd_theme: Switch light or dark theme
+  cmd_github: Open GitHub
+  cmd_linkedin: Open LinkedIn
+  cmd_rss: Subscribe via RSS
+  cmd_hint_move: to move
+  cmd_hint_open: to open
+  cmd_hint_close: to close
+  cmd_copied: Email copied
+  cmd_secret: "Permission denied. But you earned this:"
+  sec_now: Right now
+  sec_experience: Experience
+  sec_projects: Projects and awards
+  sec_education: Education
+  sec_skills: Skills
+  sec_latest: Latest writing
+  sec_contact: Contact
+  present: now
+  all_posts: All posts
+  read_post: Read the post
+  # TODO
+  contact_lead: "Feel free to reach me if you want to talk about cybersecurity or something you read here ;)"
+  copy_email: Copy email
+  copied: Copied
+  # Blog
+  blog_title: Blog
+  # TODO
+  blog_lead: "Notes on cybersecurity and some side projects I work in."
+  search_label: Search posts
+  search_placeholder: "Search posts"
+  topics_label: Filter by topic
+  all_topics: everything
+  results_one: "1 post"
+  results_many: "{n} posts"
+  no_results: "No posts match your search."
+  clear_filters: Clear the search
+  no_posts: "There are no posts yet."
+  also_in: "Also in"
+  min_read: "min read"
+  updated: Updated
+  # Post
+  toc: Contents
+  tldr: In short
+  copy_code: Copy
+  copy_link: Copy link
+  link_copied: Link copied
+  prev_post: Older
+  next_post: Newer
+  back_to_blog: All posts
+  related: Related posts
+  edit_on_github: Suggest a correction on GitHub
+  comments: Comments
+  heading_link: Link to this section
+  note_label: "Note"
+  demo_label: Try it
+  quiz_correct: "Correct."
+  quiz_wrong: "Not quite. Try another answer."
+  # 404
+  nf_title: This page doesn't exist
+  nf_text: "Nothing lives at this address. It may have moved when I rebuilt the site."
+  nf_home: Go to the home page
+  nf_blog: Browse the blog
+  footer_built: ""
+  feed: RSS
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+
+ca:
+  lang_name: Català
+  lang_names: { en: anglès, ca: català }
+  locale: ca_ES
+  site_description: "Estudiant d'Enginyeria Informàtica a la UPC, amb l'especialitat de ciberseguretat. Actualment ensenyo a programar a la FIB UPC."
+  skip: Salta al contingut
+  nav_label: Principal
+  nav_home: Sobre mi
+  nav_blog: Blog
+  nav_contact: Contacte
+  theme_dark: Fes servir el tema fosc
+  theme_light: Fes servir el tema clar
+  lang_label: Idioma
+  updated_on: "Actualitzat el"
+  read_blog: Llegeix el blog
+  write_me: Escriu-me
+  download_cv: Descarrega el CV (PDF)
+  photo_todo: "La meva foto"
+  security_txt: security.txt
+  lbl_now: ara
+  lbl_experience: experiència
+  lbl_projects: projectes
+  lbl_education: formació
+  lbl_skills: competències
+  lbl_latest: escrits
+  lbl_contact: contacte
+  hex_label: "Hexdump de la meva presentació. Fes servir les fletxes per moure't entre bytes."
+  hex_bytes: bytes
+  hex_hint: "Passa el cursor per un byte per trobar-ne el caràcter."
+  hex_hint_touch: "Toca un byte per trobar-ne el caràcter."
+  cmd_open: Obre la paleta de comandes
+  cmd_title: Paleta de comandes
+  cmd_placeholder: "Escriu una ordre o cerca articles"
+  cmd_empty: "No hi ha cap coincidència. Prova una altra paraula."
+  cmd_group_go: Ves a
+  cmd_group_posts: Articles
+  cmd_group_actions: Accions
+  cmd_home: Sobre mi
+  cmd_blog: Blog
+  cmd_contact: Contacte
+  cmd_experience: Experiència
+  cmd_projects: Projectes i premis
+  cmd_copy_email: Copia la meva adreça de correu
+  cmd_lang: "Llegeix en anglès"
+  cmd_theme: Canvia entre tema clar i fosc
+  cmd_github: Obre GitHub
+  cmd_linkedin: Obre LinkedIn
+  cmd_rss: Subscriu-te per RSS
+  cmd_hint_move: per moure't
+  cmd_hint_open: per obrir
+  cmd_hint_close: per tancar
+  cmd_copied: Correu copiat
+  cmd_secret: "Permís denegat. Però te l'has guanyat:"
+  sec_now: Ara mateix
+  sec_experience: Experiència
+  sec_projects: Projectes i premis
+  sec_education: Formació
+  sec_skills: Competències
+  sec_latest: El que he escrit últimament
+  sec_contact: Contacte
+  present: ara
+  all_posts: Tots els articles
+  read_post: Llegeix l'article
+  
+  contact_lead: "Escriu-me si vols parlar de ciberseguretat o qualsevol cosa hagis llegit aquí ;)."
+  copy_email: Copia el correu
+  copied: Copiat
+  blog_title: Blog
+  
+  blog_lead: "Apunts sobre ciberseguretat i altres projectes en els quals treballo"
+  search_label: Cerca articles
+  search_placeholder: "Cerca articles"
+  topics_label: Filtra per tema
+  all_topics: tot
+  results_one: "1 article"
+  results_many: "{n} articles"
+  no_results: "Cap article coincideix amb la cerca."
+  clear_filters: Esborra la cerca
+  no_posts: "Encara no hi ha articles."
+  also_in: "També en"
+  min_read: "min de lectura"
+  updated: Actualitzat
+  toc: Índex
+  tldr: En resum
+  copy_code: Copia
+  copy_link: Copia l'enllaç
+  link_copied: Enllaç copiat
+  prev_post: Anterior
+  next_post: Següent
+  back_to_blog: Tots els articles
+  related: Articles relacionats
+  edit_on_github: Proposa una correcció a GitHub
+  comments: Comentaris
+  heading_link: Enllaç a aquesta secció
+  note_label: "Nota"
+  demo_label: Prova-ho
+  quiz_correct: "Correcte."
+  quiz_wrong: "No ben bé. Prova una altra resposta."
+  nf_title: Aquesta pàgina no existeix
+  nf_text: "En aquesta adreça no hi ha res. Potser va canviar quan vaig refer la web."
+  nf_home: Ves a la pàgina d'inici
+  nf_blog: Mira el blog
+  footer_built: ""
+  feed: RSS
+  months: ["de gener", "de febrer", "de març", "d'abril", "de maig", "de juny", "de juliol", "d'agost", "de setembre", "d'octubre", "de novembre", "de desembre"]
+  months_short: [gen., febr., març, abr., maig, juny, jul., ag., set., oct., nov., des.]

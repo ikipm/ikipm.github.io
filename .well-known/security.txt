@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /.well-known/security.txt
+sitemap: false
+---
+# If you found a security issue on this site or in one of my projects, please tell me.
+Contact: mailto:{{ site.data.cv.links.email }}
+Expires: {{ site.time | date: '%s' | plus: 31536000 | date: '%Y-%m-%dT00:00:00Z' }}
+Preferred-Languages: ca, es, en
+Canonical: {{ '/.well-known/security.txt' | absolute_url }}
