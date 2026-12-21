@@ -48,6 +48,18 @@ Paper i tinta càlids i un sol color d'accent, el groc calèndula, en tres tonal
 4. Les imatges, a `assets/img/posts/<slug>/`.
 5. `git push`.
 
+### Esborranys
+
+Un article amb `published: false` al front matter és un esborrany:
+
+- **No es publica mai a GitHub Pages**: no apareix al blog, ni al cercador, ni al RSS, ni al sitemap, encara que facis `push`.
+- **No es veu en local** si arrenques Jekyll de la manera habitual (`jekyll serve` o `jekyll build`).
+- **Sí que es veu en local** si afegeixes l'opció `--unpublished`, per exemple `bundle exec jekyll serve --unpublished`. És la manera de revisar-lo abans de publicar-lo.
+
+Per publicar-lo, treu `published: false` (o posa `published: true`) i fes `push`.
+
+Amb `status: wip` l'article mostra l'etiqueta "en curs" a la fitxa i al llistat del blog, tant si és un esborrany com si ja està publicat. Les llistes de tasques (`- [ ]` / `- [x]`) es veuen com a caselles.
+
 ## Opcions de `_config.yml`
 
 - `cv_pdf`: ruta a un PDF del CV. Si està buit, l'enllaç no es mostra.
@@ -60,4 +72,6 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Obre http://localhost:4000. En local (entorn `development`) es veu un requadre on anirà la foto; a GitHub Pages no surt fins que la poses.
+Obre http://localhost:4000. Afegeix `--unpublished` a l'ordre per veure també els esborranys.
+
+En local (entorn `development`) es veu un requadre on anirà la foto i no es carreguen les analítiques de GoatCounter; a GitHub Pages (entorn `production`) no surt el requadre fins que poses la foto, i les analítiques sí que s'hi carreguen.
