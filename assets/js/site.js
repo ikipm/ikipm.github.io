@@ -87,4 +87,5 @@
     console.log("%cikipm.github.io", "font: 700 14px sans-serif");
     console.log("Reading the source? Good habit. The command palette (Ctrl/⌘ K) knows a command it doesn't list.");
   } catch (e) {}
+
 })();

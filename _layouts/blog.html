@@ -19,19 +19,35 @@ layout: default
   <div class="wrap">
 
   {%- if posts.size > 0 %}
+  {%- comment -%} Topics sorted by number of posts (then alphabetically), shown in a fold-out menu. {%- endcomment -%}
+  {%- assign ranked = "" | split: "" -%}
+  {%- for k in all_tags -%}
+    {%- assign _n = posts | where_exp: "p", "p.tags contains k" | size -%}
+    {%- assign _key = 1000 | minus: _n | append: "|" | append: k -%}
+    {%- assign ranked = ranked | push: _key -%}
+  {%- endfor -%}
+  {%- assign ranked = ranked | sort -%}
   <div class="blog__tools" data-blog-tools hidden>
-    <div>
+    <div class="blog__search-row">
       <label class="search" for="post-search">
         <span class="visually-hidden">{{ t.search_label }}</span>
         {% include icon.html name="search" %}
         <input id="post-search" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" spellcheck="false">
       </label>
-      <div class="topics" role="group" aria-label="{{ t.topics_label }}">
-        <button type="button" class="topic" data-tag="" aria-pressed="true">{{ t.all_topics }}</button>
-        {%- for k in all_tags %}
-        {%- assign _n = posts | where_exp: "p", "p.tags contains k" | size -%}
-        <button type="button" class="topic" data-tag="{{ k }}" aria-pressed="false">{{ site.data.topics[k][page.lang] | default: k }} <span class="topic__n">{{ _n }}</span></button>
-        {%- endfor %}
+      <div class="topic-menu" data-topic-menu>
+        <button type="button" class="topic-menu__toggle" aria-expanded="false" aria-controls="topic-panel" data-topic-toggle>
+          <span class="topic-menu__label">{{ t.topics_button }}</span> <span class="topic-menu__value" data-topic-current>{{ t.all_topics }}</span>
+          <svg class="topic-menu__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="topic-menu__panel" id="topic-panel" role="group" aria-label="{{ t.topics_label }}" data-topics hidden>
+          <button type="button" class="topic" data-tag="" aria-pressed="true">{{ t.all_topics }} <span class="topic__n">{{ posts.size }}</span></button>
+          {%- for r in ranked %}
+          {%- assign _parts = r | split: "|" -%}
+          {%- assign k = _parts[1] -%}
+          {%- assign _n = 1000 | minus: _parts[0] -%}
+          <button type="button" class="topic" data-tag="{{ k }}" aria-pressed="false">{{ site.data.topics[k][page.lang] | default: k }} <span class="topic__n">{{ _n }}</span></button>
+          {%- endfor %}
+        </div>
       </div>
       <p class="blog__count" aria-live="polite" data-count></p>
     </div>
@@ -42,7 +58,7 @@ layout: default
     <section class="year" aria-labelledby="y-{{ y.name }}">
       <h2 class="year__label" id="y-{{ y.name }}">{{ y.name }}</h2>
       <ol class="post-index">
-        {%- for p in y.items %}{% include post-item.html post=p no_year=true %}{% endfor %}
+        {%- for p in y.items %}{% if forloop.first and forloop.parentloop.first %}{% include post-item.html post=p lead=true %}{% else %}{% include post-item.html post=p %}{% endif %}{% endfor %}
       </ol>
     </section>
     {%- endfor %}

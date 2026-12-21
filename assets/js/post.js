@@ -99,6 +99,23 @@
     spy();
   }
 
+  /* ---- Code blocks in languages Rouge doesn't know (e.g. YARA) come out as a bare <pre>.
+     Wrap them like the others so they get the same frame, label and copy button. ---- */
+  prose.querySelectorAll("pre > code[class*='language-']").forEach(function (code) {
+    var pre = code.parentElement;
+    if (pre.closest(".highlighter-rouge") || /language-mermaid/.test(code.className)) return;
+    var lang = (code.className.match(/language-([\w+#-]+)/) || [])[1] || "";
+    var wrap = document.createElement("div");
+    wrap.className = "language-" + lang + " highlighter-rouge";
+    if (pre.dataset.file) { wrap.dataset.file = pre.dataset.file; pre.removeAttribute("data-file"); }
+    var inner = document.createElement("div");
+    inner.className = "highlight";
+    pre.classList.add("highlight");
+    pre.replaceWith(wrap);
+    inner.appendChild(pre);
+    wrap.appendChild(inner);
+  });
+
   /* ---- Code blocks: file name or language + copy ---- */
   prose.querySelectorAll("div.highlighter-rouge").forEach(function (block) {
     if (block.classList.contains("language-mermaid")) return;

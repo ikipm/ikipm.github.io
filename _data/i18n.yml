@@ -78,6 +78,7 @@ en:
   search_placeholder: "Search posts"
   topics_label: Filter by topic
   all_topics: everything
+  topics_button: "Topic:"
   results_one: "1 post"
   results_many: "{n} posts"
   no_results: "No posts match your search."
@@ -91,6 +92,12 @@ en:
   tldr: In short
   copy_code: Copy
   copy_link: Copy link
+  fact_published: published
+  fact_updated: updated
+  fact_reading: reading time
+  fact_lang: also in
+  fact_status: status
+  status_wip: work in progress
   link_copied: Link copied
   prev_post: Older
   next_post: Newer
@@ -187,6 +194,7 @@ ca:
   search_placeholder: "Cerca articles"
   topics_label: Filtra per tema
   all_topics: tot
+  topics_button: "Tema:"
   results_one: "1 article"
   results_many: "{n} articles"
   no_results: "Cap article coincideix amb la cerca."
@@ -199,6 +207,12 @@ ca:
   tldr: En resum
   copy_code: Copia
   copy_link: Copia l'enllaç
+  fact_published: publicat
+  fact_updated: actualitzat
+  fact_reading: lectura
+  fact_lang: també en
+  fact_status: estat
+  status_wip: en curs
   link_copied: Enllaç copiat
   prev_post: Anterior
   next_post: Següent

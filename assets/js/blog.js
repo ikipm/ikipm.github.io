@@ -34,8 +34,9 @@
     });
     years.forEach(function (y) { y.hidden = !y.querySelector(".post-row:not([hidden])"); });
     chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.tag === state.topic)); });
+    if (typeof syncMenuLabel === "function") syncMenuLabel();
     var filtered = state.q || state.topic;
-    count.textContent = filtered ? (shown === 1 ? t.results_one : (t.results_many || "{n}").replace("{n}", shown)) : "";
+    count.textContent = shown === 1 ? t.results_one : (t.results_many || "{n}").replace("{n}", shown);
     empty.hidden = shown !== 0;
 
     var params = new URLSearchParams();
@@ -43,6 +44,33 @@
     if (state.topic) params.set("topic", state.topic);
     var url = location.pathname + (params.toString() ? "?" + params : "");
     history[push ? "pushState" : "replaceState"](state, "", url);
+  }
+
+  // Topic menu: a toggle that shows the current topic and folds out the full list
+  var menu = tools.querySelector("[data-topic-menu]");
+  var toggle = tools.querySelector("[data-topic-toggle]");
+  var panel = tools.querySelector("[data-topics]");
+  var current = tools.querySelector("[data-topic-current]");
+  function setMenu(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) { var sel = panel.querySelector("[aria-pressed='true']") || panel.querySelector("button"); sel.focus(); }
+  }
+  toggle.addEventListener("click", function () { setMenu(panel.hidden); });
+  document.addEventListener("click", function (e) { if (!panel.hidden && !menu.contains(e.target)) setMenu(false); });
+  menu.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { setMenu(false); toggle.focus(); }
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !panel.hidden) {
+      var opts = Array.prototype.slice.call(panel.querySelectorAll("button"));
+      var i = opts.indexOf(document.activeElement);
+      e.preventDefault();
+      opts[(i + (e.key === "ArrowDown" ? 1 : opts.length - 1)) % opts.length].focus();
+    }
+  });
+  function syncMenuLabel() {
+    var on = panel.querySelector("[aria-pressed='true']");
+    if (on) current.textContent = on.firstChild.textContent.trim();
+    menu.classList.toggle("is-filtered", !!state.topic);
   }
 
   function readUrl() {
@@ -80,8 +108,10 @@
   });
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
-      state.topic = state.topic === c.dataset.tag ? "" : c.dataset.tag;
+      state.topic = c.dataset.tag;
       apply(true);
+      setMenu(false);
+      toggle.focus();
     });
   });
   document.querySelector("[data-clear]").addEventListener("click", function () {

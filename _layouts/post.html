@@ -23,16 +23,21 @@ layout: default
 {%- endfor -%}
 
 <article class="post{% if page.toc == false %} post--no-toc{% endif %}" data-math="{{ page.math | default: false }}" data-mermaid="{{ page.mermaid | default: false }}">
-  <header class="post__head">
-    <p class="post__back label"><a href="{{ blog_url | relative_url }}">{{ t.back_to_blog | downcase }}</a> / {% for k in page.tags %}<a href="{{ blog_url | relative_url }}?topic={{ k }}">{{ site.data.topics[k][page.lang] | default: k }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-    <h1 class="post__title">{{ page.title }}</h1>
-    {%- if page.description %}<p class="post__standfirst">{{ page.description }}</p>{% endif %}
-    <div class="post__meta label">
-      <span>{% include date.html date=page.date %}</span>
-      {%- if page.last_modified_at %}<span>{{ t.updated }} {% include date.html date=page.last_modified_at %}</span>{% endif %}
-      <span>{{ mins }} {{ t.min_read }}</span>
-      {%- if alt_exists %}<a href="{{ alt_url | relative_url }}" hreflang="{{ other_lang }}" data-set-lang="{{ other_lang }}">{{ t.also_in }} {{ t.lang_names[other_lang] }}</a>{% endif %}
-      <button class="text-button post__share" type="button" data-copy-url data-copied="{{ t.link_copied }}">{{ t.copy_link }}</button>
+  <header class="post__head texture">
+    <div class="post__head-inner">
+      <p class="post__back label"><a href="{{ blog_url | relative_url }}">{{ t.back_to_blog | downcase }}</a> / {% for k in page.tags %}<a href="{{ blog_url | relative_url }}?topic={{ k }}">{{ site.data.topics[k][page.lang] | default: k }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      <h1 class="post__title">{{ page.title }}</h1>
+      {%- if page.description %}<p class="post__standfirst">{{ page.description }}</p>{% endif %}
+      <div class="post__facts">
+        <dl>
+          <div><dt>{{ t.fact_published }}</dt><dd>{% include date.html date=page.date %}</dd></div>
+          {%- if page.last_modified_at %}<div><dt>{{ t.fact_updated }}</dt><dd>{% include date.html date=page.last_modified_at %}</dd></div>{% endif %}
+          <div><dt>{{ t.fact_reading }}</dt><dd>{{ mins }} min</dd></div>
+          {%- if page.status == "wip" %}<div><dt>{{ t.fact_status }}</dt><dd><mark>{{ t.status_wip }}</mark></dd></div>{% endif %}
+          {%- if alt_exists %}<div><dt>{{ t.fact_lang }}</dt><dd><a href="{{ alt_url | relative_url }}" hreflang="{{ other_lang }}" data-set-lang="{{ other_lang }}">{{ t.lang_names[other_lang] }}</a></dd></div>{% endif %}
+        </dl>
+        <button class="chip-button post__share" type="button" data-copy-url data-copied="{{ t.link_copied }}">{{ t.copy_link }}</button>
+      </div>
     </div>
   </header>
 

@@ -6,6 +6,7 @@ ctf:           { en: CTF write-ups, ca: write-ups de CTF }
 projects:      { en: projects, ca: projectes }
 web:           { en: web, ca: web }
 systems:       { en: systems, ca: sistemes }
+detection:     { en: detection, ca: detecció }
 data:          { en: data and ML, ca: dades i ML }
 teaching:      { en: teaching, ca: docència }
 notes:         { en: notes, ca: apunts }
