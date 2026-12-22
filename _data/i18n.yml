@@ -3,7 +3,7 @@ en:
   lang_name: English
   lang_names: { en: English, ca: Catalan }
   locale: en_US
-  site_description: "Computer engineering student at UPC, specialising in cybersecurity. I currentlyy teach computer programming at FIB UPC."
+  site_description: "Computer engineering student at UPC, specialising in cybersecurity. I currently teach computer programming at FIB UPC."
   skip: Skip to content
   nav_label: Main
   nav_home: About
@@ -13,7 +13,6 @@ en:
   theme_light: Use light theme
   lang_label: Language
   # Home
-  updated_on: "Updated"
   read_blog: Read the blog
   write_me: Write to me
   download_cv: Download my CV (PDF)
@@ -28,9 +27,9 @@ en:
   lbl_latest: writing
   lbl_contact: contact
   # Hexdump
-  hex_label: "Hexdump of my introduction. Use the arrow keys to move between bytes."
+  hex_label: "Hexdump of my introduction"
   hex_bytes: bytes
-  hex_hint: "Hover a byte to find its character."
+  hex_hint: "Hover a byte, or use the arrow keys, to find its character."
   hex_hint_touch: "Tap a byte to find its character."
   # Command palette
   cmd_open: Open the command palette
@@ -133,7 +132,6 @@ ca:
   theme_dark: Fes servir el tema fosc
   theme_light: Fes servir el tema clar
   lang_label: Idioma
-  updated_on: "Actualitzat el"
   read_blog: Llegeix el blog
   write_me: Escriu-me
   download_cv: Descarrega el CV (PDF)
@@ -146,9 +144,9 @@ ca:
   lbl_skills: competències
   lbl_latest: escrits
   lbl_contact: contacte
-  hex_label: "Hexdump de la meva presentació. Fes servir les fletxes per moure't entre bytes."
+  hex_label: "Hexdump de la meva presentació"
   hex_bytes: bytes
-  hex_hint: "Passa el cursor per un byte per trobar-ne el caràcter."
+  hex_hint: "Passa el cursor per un byte, o fes servir les fletxes, per trobar-ne el caràcter."
   hex_hint_touch: "Toca un byte per trobar-ne el caràcter."
   cmd_open: Obre la paleta de comandes
   cmd_title: Paleta de comandes
@@ -184,7 +182,7 @@ ca:
   all_posts: Tots els articles
   read_post: Llegeix l'article
   
-  contact_lead: "Escriu-me si vols parlar de ciberseguretat o qualsevol cosa hagis llegit aquí ;)."
+  contact_lead: "Escriu-me si vols parlar de ciberseguretat o qualsevol cosa que hagis llegit aquí ;)"
   copy_email: Copia el correu
   copied: Copiat
   blog_title: Blog

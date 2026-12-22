@@ -1,6 +1,7 @@
 /* Hero hexdump: the introduction as bytes (left) and as readable text (right).
    Hovering or moving with the arrow keys highlights a character and all of its UTF-8 bytes.
-   The plain text stays in #hex-text for screen readers; this view is decorative. */
+   The plain text stays in #hex-text for screen readers; this view is
+   exposed as a single labelled image (role="img"), so its bytes and letters are not read out. */
 (function () {
   "use strict";
   var host = document.querySelector("[data-hexdump]");

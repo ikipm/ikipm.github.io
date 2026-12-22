@@ -20,7 +20,7 @@ layout: default
         <span data-hex-size></span>
       </figcaption>
       <p class="hexdump__text" id="hex-text">{{ hex_text }}</p>
-      <div class="hexdump__body" data-hexdump="{{ hex_text | escape }}" data-bytes-label="{{ t.hex_bytes }}" tabindex="0" aria-label="{{ t.hex_label }}" aria-describedby="hex-text" hidden></div>
+      <div class="hexdump__body" data-hexdump="{{ hex_text | escape }}" data-bytes-label="{{ t.hex_bytes }}" tabindex="0" role="img" aria-label="{{ t.hex_label }}" hidden></div>
       <p class="hexdump__status" data-hex-status data-touch-hint="{{ t.hex_hint_touch }}" aria-hidden="true" hidden>{{ t.hex_hint }}</p>
     </figure>
 
@@ -41,7 +41,6 @@ layout: default
     <header class="sec__head">
       <p class="label" aria-hidden="true">01 / {{ t.lbl_now }}</p>
       <h2 class="sec__title" id="h-now">{{ t.sec_now }}</h2>
-      <p class="label label--quiet">{{ t.updated_on | downcase }} {% include date.html date=cv.now_updated %}</p>
     </header>
     <ul class="now">
       {%- for item in cv.now %}<li>{% include t.html v=item %}</li>{% endfor %}

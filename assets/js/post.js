@@ -129,6 +129,7 @@
     bar.className = "code-block__bar";
     var label = document.createElement("span");
     label.textContent = file || lang;
+    if (file) label.title = file;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "code-block__copy";

@@ -17,7 +17,7 @@
       <a class="site-nav__contact" href="{{ home_url | relative_url }}#contact">{{ t.nav_contact }}</a>
     </nav>
     <div class="site-tools">
-      <button class="kbd-button kbd-button--header" type="button" data-palette-open aria-label="{{ t.cmd_open }}" title="{{ t.cmd_open }}"><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
+      <button class="kbd-button kbd-button--header" type="button" data-palette-open aria-label="{{ t.cmd_open }}" title="{{ t.cmd_open }}">{% include icon.html name="search" %}<kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button>
       <nav class="lang-switch" aria-label="{{ t.lang_label }}">
         {%- for l in site.languages -%}
           {%- if l == page.lang -%}
